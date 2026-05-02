@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Voting System</title>
+    <style>
+        body { font-family: Arial; text-align: center; background:#f4f4f4; }
+        .box {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            margin: 40px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        input, button {
+            margin: 8px;
+            padding: 10px;
+            width: 90%;
+        }
+        button {
+            background: #2c3e50;
+            color: white;
+            border: none;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+<h2>Online Voting System</h2>
+
+<!-- Login -->
+<div id="login">
+    <input type="number" id="age" placeholder="Enter Age">
+    <input type="text" id="aadhaar" placeholder="Enter Aadhaar Number">
+    <input type="text" id="voterId" placeholder="Enter Voter ID">
+    <input type="text" id="phone" placeholder="Enter Phone Number">
+    <button onclick="generateOTP()">Get OTP</button>
+</div>
+
+<!-- OTP -->
+<div id="otpBox" class="hidden">
+    <input type="text" id="otpInput" placeholder="Enter OTP">
+    <button onclick="verifyOTP()">Verify OTP</button>
+    <p id="otpMsg"></p>
+</div>
+
+<!-- Voting -->
+<div id="voting" class="hidden">
+    <h3>Vote Your Candidate</h3>
+    <button onclick="vote('A')">Candidate A</button>
+    <button onclick="vote('B')">Candidate B</button>
+    <button onclick="vote('C')">Candidate C</button>
+</div>
+
+<!-- Result -->
+<div id="result" class="hidden">
+    <h3>Results</h3>
+    <p id="count"></p>
+</div>
+
+</div>
+
+<script>
+let generatedOTP = "";
+let votes = {A:0, B:0, C:0};
+let voted = false;
+
+// Generate OTP
+function generateOTP() {
+    let age = document.getElementById("age").value;
+    let aadhaar = document.getElementById("aadhaar").value;
+    let voterId = document.getElementById("voterId").value;
+    let phone = document.getElementById("phone").value;
+
+    if(age < 18 || aadhaar=="" || voterId=="" || phone=="") {
+        alert("Fill all details correctly (Age must be 18+)");
+        return;
+    }
+
+    generatedOTP = Math.floor(1000 + Math.random()*9000);
+    alert("Your OTP is: " + generatedOTP); // simulation
+
+    document.getElementById("otpBox").classList.remove("hidden");
+}
+
+// Verify OTP
+function verifyOTP() {
+    let userOTP = document.getElementById("otpInput").value;
+
+    if(userOTP == generatedOTP) {
+        document.getElementById("otpMsg").innerText = "Login Successful!";
+        document.getElementById("voting").classList.remove("hidden");
+    } else {
+        document.getElementById("otpMsg").innerText = "Invalid OTP!";
+    }
+}
+
+// Voting
+function vote(candidate) {
+    if(!voted) {
+        votes[candidate]++;
+        voted = true;
+
+        document.getElementById("voting").classList.add("hidden");
+        document.getElementById("result").classList.remove("hidden");
+
+        document.getElementById("count").innerHTML =
+            "Candidate A: " + votes.A + "<br>" +
+            "Candidate B: " + votes.B + "<br>" +
+            "Candidate C: " + votes.C;
+    } else {
+        alert("You already voted!");
+    }
+}
+</script>
+
+</body>
+</html>
